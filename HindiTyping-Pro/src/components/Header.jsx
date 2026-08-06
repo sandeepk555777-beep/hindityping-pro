@@ -1,25 +1,17 @@
 function Header() {
   return (
     <header className="header">
-
-      <div className="logo">
-
-        🇮🇳 Hindi Typing Pro
-
+      <div className="brand">
+        <h1>🇮🇳 HindiTyping Pro</h1>
+        <p>Fast • Accurate • Free Hindi Typing Tool</p>
       </div>
 
-      <nav>
-
+      <nav className="nav-links">
         <button>Home</button>
-
         <button>Typing Test</button>
-
         <button>Converter</button>
-
         <button>About</button>
-
       </nav>
-
     </header>
   );
 }

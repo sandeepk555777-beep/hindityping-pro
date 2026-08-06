@@ -1,19 +1,18 @@
-class TransliterationService {
-  constructor() {
-    this.engine = null;
-  }
+import dictionary from "../data/dictionary";
 
-  async initialize() {
-    // Engine later
-    return true;
-  }
+class TransliterationService {
 
   transliterate(text) {
+
     if (!text) return "";
-    return text;
+
+    return text
+      .split(" ")
+      .map(word => dictionary[word.toLowerCase()] || word)
+      .join(" ");
+
   }
+
 }
 
-const transliterationService = new TransliterationService();
-
-export default transliterationService;
+export default new TransliterationService();
