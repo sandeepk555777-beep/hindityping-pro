@@ -1,22 +1,20 @@
-import dictionary from "../data/dictionary";
-import { romanToHindi } from "./romanToHindi";
-
 class TransliterationService {
+  constructor() {
+    this.engine = null;
+  }
+
+  setEngine(engine) {
+    this.engine = engine;
+  }
+
   transliterate(text) {
     if (!text) return "";
 
-    return text
-      .split(" ")
-      .map((word) => {
-        const lower = word.toLowerCase();
+    if (!this.engine) {
+      return text;
+    }
 
-        if (dictionary[lower]) {
-          return dictionary[lower];
-        }
-
-        return romanToHindi(word);
-      })
-      .join(" ");
+    return this.engine.transliterate(text);
   }
 }
 
