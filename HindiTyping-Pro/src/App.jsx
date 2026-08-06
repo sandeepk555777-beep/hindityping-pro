@@ -1,10 +1,16 @@
-import Header from "./components/Header";
+import "./App.css";
+import Navbar from "./components/Navbar";
+import TypingBox from "./components/TypingBox";
 
 function App() {
   return (
-    <div>
-      <Header />
-    </div>
+    <>
+      <Navbar />
+
+      <div className="container">
+        <TypingBox />
+      </div>
+    </>
   );
 }
 
