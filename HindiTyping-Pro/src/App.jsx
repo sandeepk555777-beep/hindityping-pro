@@ -1,50 +1,32 @@
+import { useState } from "react";
 import "./App.css";
 
+import Header from "./components/Header";
+import TypingArea from "./components/TypingArea";
+import ActionButtons from "./components/ActionButtons";
+import Counter from "./components/Counter";
+
 function App() {
+  const [englishText, setEnglishText] = useState("");
+
+  // अभी Translation बाद में जोड़ेंगे
+  const hindiText = "";
+
   return (
     <div className="app">
-
       <div className="card">
+        <Header />
 
-        <h1>Hindi Typing Pro</h1>
+        <TypingArea
+          englishText={englishText}
+          setEnglishText={setEnglishText}
+          hindiText={hindiText}
+        />
 
-        <p>
-          Fast • Accurate • Free Hindi Typing Tool
-        </p>
+        <ActionButtons />
 
-        <div className="typing-area">
-
-          <textarea
-            placeholder="Type English here..."
-          />
-
-          <textarea
-            placeholder="Hindi Translation..."
-            readOnly
-          />
-
-        </div>
-
-        <div className="buttons">
-
-          <button>📋 Copy</button>
-
-          <button>🗑 Clear</button>
-
-          <button>⬇ Download</button>
-
-        </div>
-
-        <div className="counter">
-
-          <span>Characters : 0</span>
-
-          <span>Words : 0</span>
-
-        </div>
-
+        <Counter englishText={englishText} />
       </div>
-
     </div>
   );
 }
