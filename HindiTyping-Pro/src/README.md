@@ -1,13 +1,25 @@
+# HindiTyping Pro
 
-# Hindi Typing Pro
-
-A professional Hindi Typing Web Application built with React.
+A modern English to Hindi Typing Tool built with React.
 
 ## Features
 
-- English to Hindi Typing
-- Copy
-- Download
+- Live English to Hindi Typing
+- Copy Text
+- Download Text
 - Character Counter
+- Word Counter
 - Voice Typing (Coming Soon)
 - Unicode Converter (Coming Soon)
+- Typing Test (Coming Soon)
+
+## Tech Stack
+
+- React
+- Vite
+- JavaScript
+- CSS
+
+## Status
+
+🚧 Under Development
