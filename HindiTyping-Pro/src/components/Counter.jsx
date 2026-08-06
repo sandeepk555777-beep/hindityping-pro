@@ -1,4 +1,5 @@
 function Counter({ englishText }) {
+
   const characters = englishText.length;
 
   const words =
@@ -8,8 +9,11 @@ function Counter({ englishText }) {
 
   return (
     <div className="counter">
-      <span>Characters: {characters}</span>
-      <span>Words: {words}</span>
+
+      <span>Characters : {characters}</span>
+
+      <span>Words : {words}</span>
+
     </div>
   );
 }
