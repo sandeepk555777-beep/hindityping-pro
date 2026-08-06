@@ -1,69 +1,53 @@
+import { copyText } from "../services/clipboard";
+import { downloadText } from "../services/download";
+
 function ActionButtons({
-  englishText,
   hindiText,
   setEnglishText,
   setHindiText,
 }) {
 
-  function clearText() {
+  function handleClear() {
     setEnglishText("");
     setHindiText("");
   }
 
-  async function copyText() {
+  async function handleCopy() {
+    const success = await copyText(hindiText);
 
-    if (hindiText.trim() === "") {
-      alert("Nothing to copy!");
-      return;
-    }
-
-    try {
-      await navigator.clipboard.writeText(hindiText);
+    if (success) {
       alert("Copied Successfully!");
-    } catch {
-      alert("Copy Failed!");
+    } else {
+      alert("Nothing to copy!");
     }
-
   }
 
-  function downloadText() {
-
-    if (hindiText.trim() === "") {
+  function handleDownload() {
+    if (!hindiText.trim()) {
       alert("Nothing to download!");
       return;
     }
 
-    const blob = new Blob([hindiText], {
-      type: "text/plain;charset=utf-8",
-    });
-
-    const url = URL.createObjectURL(blob);
-
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "hindityping.txt";
-
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-
-    URL.revokeObjectURL(url);
+    downloadText(hindiText);
   }
 
   return (
-
     <div className="buttons">
 
-      <button onClick={copyText}>📋 Copy</button>
+      <button onClick={handleCopy}>
+        📋 Copy
+      </button>
 
-      <button onClick={clearText}>🗑 Clear</button>
+      <button onClick={handleClear}>
+        🗑 Clear
+      </button>
 
-      <button onClick={downloadText}>⬇ Download</button>
+      <button onClick={handleDownload}>
+        ⬇ Download
+      </button>
 
     </div>
-
   );
-
 }
 
 export default ActionButtons;
